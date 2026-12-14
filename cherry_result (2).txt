@@ -1,0 +1,71 @@
+من عيوني يا بطل! اتفضل الملفين ورا بعض جاهزات للنسخ الحفظ علطول:
+
+---
+
+### 📄 الملف الأول: `bot.py`
+(انسخ الكود ده وحطه في ملف واكتب اسمه `bot.py`):
+
+```python
+import time
+import threading
+import random
+import tele
+bot
+import schedule
+
+TOKEN = "9093340802:AAEOXv9BFphuIUUoiuf1DnErfsRK3Z9yujY"
+CHAT_ID = "-1003603179976"
+
+bot = telebot.TeleBot(TOKEN)
+
+reminders = [
+    "صلِ على النبي 🌺 (صلى الله عليه وسلم)",
+    "لا حول ولا قوة إلا بالله العلي العظيم 💫",
+    "استغفر الله العظيم واتوب إليه 🤍",
+    "سبحان الله وبحمده، سبحان الله العظيم 🌿",
+    "لا إله إلا أنت سبحانك إني كنت من الظالمين ✨",
+    "الحمد لله حمداً كثيراً طيباً مباركاً فيه 🌸"
+]
+
+# رسالة البدء في الجروب
+try:
+    bot.send_message(CHAT_ID, "السلام عليكم يا أبطال! 🌺\nتم تشغيل منبه الأذكار على السيرفر، هكون معاكم بذكر الله كل نص ساعة إن شاء الله! 🚀")
+except Exception as e:
+    print(f"خطأ رسالة البدء: {e}")
+
+# إرسال التنبيهات للجروب (كل 30 دقيقة)
+def send_group_reminder():
+    try:
+        msg = random.choice(reminders)
+        bot.send_message(CHAT_ID, f"تذكير 🔔:\n{msg}")
+        print("تم إرسال تذكير للجروب بنجاح!")
+    except Exception as e:
+        print(f"خطأ في إرسال الجروب: {e}")
+
+schedule.every(30).minutes.do(send_group_reminder)
+
+def run_schedule():
+    while True:
+        schedule.run_pending()
+        time.sleep(1)
+
+t = threading.Thread(target=run_schedule)
+t.start()
+
+print("البوت شغال على السيرفر...")
+bot.infinity_polling()
+```
+
+---
+
+### 📄 الملف الثاني: `requirements.txt`
+(اعمل ملف تاني وحفظه باسم `requirements.txt` وحط جوا السطرين دول بس):
+
+```text
+pyTelegramBotAPI
+schedule
+```
+
+---
+
+كده معاك الاثنين يا فنان، احفظهم عندك وجهزهم للرفع على GitHub! قولي أول ما تخلصهم عشان ندخل على الخطوة اللي بعدها 🚀✨
